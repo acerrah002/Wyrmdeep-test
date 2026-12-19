@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wyrmdeep Test Lab</title>
+<meta name="claude:search" content="A testing sandbox for a 2D orc-and-dragon mining game. It lines up every rock tier and shape, monster, elite, boss, scenery piece and pool in rows, with a cheat panel for gold, levels, items, spawning and teleporting. Also called a debug room, test arena or level editor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="plate" class="frame">
+    <div id="lvlOrb"><span id="lvl">1</span></div>
+    <div id="bars">
+      <div id="biomeName">-</div>
+      <div class="bar hp"><i id="hpFill"></i><span id="hpTxt"></span></div>
+      <div class="bar xp"><i id="xpFill"></i><span id="xpTxt"></span></div>
+      <div id="coins"></div>
+    </div>
+  </div>
+  <div id="next" class="frame"></div>
+  <div id="mapbox" class="frame"><canvas id="mini" width="170" height="170"></canvas><div id="legend"></div></div>
+  <div id="bossbar" class="frame"><b id="bossName"></b><div class="bar hp"><i id="bossFill"></i></div></div>
+  <div id="hotbar" class="frame">
+    <div class="slot">Pick<em>Click</em></div>
+    <div class="slot" id="wepSlot">Sword<em>Space</em></div>
+    <div class="slot">Dash<em>Shift</em><div class="cd" id="dashCd"></div></div>
+    <div class="slot">Smith<em>E</em></div>
+    <div class="slot">Index<em>I</em></div>
+  </div>
+  <div id="buffs"></div>
+  <div id="potbar" class="frame"></div>
+  <div id="combo"></div>
+  <div id="prompt" class="frame">Press <b>E</b> to trade with Grukk the Blacksmith</div>
+  <div id="msg"></div>
+  <div id="banner"><h1 id="banH"></h1><p id="banP"></p></div>
+</div>
+<div id="help" class="frame"><kbd>WASD</kbd> move &nbsp; <kbd>Click</kbd> a rock to mine it<br><kbd>Click</kbd> ground or <kbd>Space</kbd> swing blade &nbsp; <kbd>Shift</kbd> dash<br><kbd>E</kbd> blacksmith / alchemist &nbsp; <kbd>I</kbd> ore index<br><kbd>1</kbd>-<kbd>4</kbd> weapons &nbsp; <kbd>Z X C V</kbd> potions &nbsp; <kbd>M</kbd> big map</div>
+<div id="shop" class="frame">
+  <span class="x" onclick="toggleShop()">&#10005;</span>
+  <h2>Grukk&rsquo;s Forge</h2>
+  <div class="sub">Grukk trades ore, smelts bars, forges weapons and posts daily bounties. Pickaxes need ore and gold.</div>
+  <div id="shopTabs"></div>
+  <div id="shopBody"></div>
+  <div class="foot">Progress saves automatically. <a onclick="resetSave()">Begin a new world</a></div>
+</div>
+<div id="alch" class="frame">
+  <span class="x" onclick="toggleAlch()">&#10005;</span>
+  <h2>Zulka&rsquo;s Brews</h2>
+  <div class="sub">Potions are used with Z, X, C and V. Buy as many as you like.</div>
+  <div id="alchBody"></div>
+</div>
+<div id="dex" class="frame">
+  <span class="x" onclick="toggleDex()">&#10005;</span>
+  <h2>Ore Index</h2>
+  <div class="sub">Every ore in the Wyrmlands. Mine rocks to discover them. The dots show which qualities you have found.</div>
+  <div id="dexBody"></div>
+</div>
+<button id="dbgBtn" onclick="labToggle()">TEST LAB</button>
+<div id="dbg" class="frame"></div>
+<div id="splash">
+  <div>
+    <div class="eye">Mine. Fight. Slay the wyrms.</div>
+    <h1>WYRMDEEP</h1>
+    <p>Crack rock for ore in five lands of orcs and dragons. Every rock hides a different prize. Each land has its own beasts and a boss, and is sealed until you are strong enough to enter.</p>
+    <button id="startBtn">Enter the Wyrmlands</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
